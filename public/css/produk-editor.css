@@ -1,0 +1,212 @@
+.main-nav .d-flex {
+    gap: 25px; /* Memberi jarak antara grup menu dan ikon keranjang */
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px; /* Jarak antar menu */
+}
+
+.nav-links a {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: #f0ff00; /* Warna kuning saat hover */
+}
+
+.cart-icon-wrapper {
+    color: white;
+    font-size: 1.5rem;
+    position: relative;
+    text-decoration: none;
+}
+
+.cart-icon-wrapper:hover {
+    color: #f0ff00;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #004a99;
+}
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .main-nav {
+            background: linear-gradient(135deg, #004a99 0%, #0066cc 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+        .nav-brand { color: white; font-size: 1.5rem; font-weight: bold; }
+        .nav-brand:hover { color: #e3f2fd; text-decoration: none; }
+        .btn-custom-primary {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white; border: none; padding: 12px 25px;
+            font-size: 1.1rem; font-weight: bold; border-radius: 10px;
+            cursor: pointer; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-custom-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            color: white;
+        }
+        .btn-custom-secondary {
+            background-color: #6c757d; border: none; color: white;
+            padding: 5px 12px; font-size: 0.9rem; border-radius: 5px;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-custom-secondary:hover { background-color: #5a6268; color: white; }
+        .produk-section { padding: 40px 20px; text-align: center; }
+        .section-title { font-size: 28px; margin-bottom: 30px; color: #333; }
+        .produk-grid { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .produk-item {
+            width: 200px; background: #fff; border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding: 16px;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+        .produk-item:hover, .produk-item.selected {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 74, 153, 0.2);
+            border-color: #004a99;
+        }
+        .produk-item img { width: 100%; border-radius: 12px; object-fit: cover; aspect-ratio: 1/1;}
+        .produk-item h3 { margin-top: 10px; font-size: 18px; color: #333; }
+        .design-editor {
+            background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 2rem; margin: 2rem 0; position: relative;
+        }
+        #backToSelectBtn { position: absolute; top: 15px; left: 15px; z-index: 10; }
+        .product-info { margin-bottom: 1rem; padding-top: 35px; text-align: center; }
+        .product-title { color: #004a99; font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .product-price { color: #e74c3c; font-size: 1.2rem; font-weight: bold; margin-bottom: 1rem; }
+        .product-display { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
+        .product-image { width: 100%; display: block; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .design-canvas {
+            position: absolute; top: 23%; left: 50%;
+            transform: translateX(-50%); width: 48%;
+            aspect-ratio: 3 / 4;
+            border: 2px dashed transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .design-canvas:hover { border-color: rgba(0,0,0,0.5); }
+        .design-element { position: absolute; cursor: move; user-select: none; }
+        .design-element svg {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .design-element.selected {
+            border: 2px solid #f0ff00;
+            box-shadow: 0 0 10px rgba(240, 255, 0, 0.4);
+        }
+        .resize-handle {
+            position: absolute;
+            background: #d90429;
+            border: 2px solid white;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+        .resize-handle.nw, .resize-handle.ne, .resize-handle.sw, .resize-handle.se {
+            border-radius: 50%;
+        }
+        .resize-handle.n, .resize-handle.s, .resize-handle.w, .resize-handle.e {
+            border-radius: 2px;
+        }
+        .rotate-handle {
+            position: absolute;
+            background: #f0ff00;
+            border: 2px solid #d90429;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: grabbing;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+        .design-element.selected .resize-handle,
+        .design-element.selected .rotate-handle {
+            opacity: 1;
+        }
+        .resize-handle.n { top: -6px; left: 50%; transform: translateX(-50%); cursor: n-resize; }
+        .resize-handle.s { bottom: -6px; left: 50%; transform: translateX(-50%); cursor: s-resize; }
+        .resize-handle.w { left: -6px; top: 50%; transform: translateY(-50%); cursor: w-resize; }
+        .resize-handle.e { right: -6px; top: 50%; transform: translateY(-50%); cursor: e-resize; }
+        .resize-handle.nw { top: -6px; left: -6px; cursor: nw-resize; }
+        .resize-handle.ne { top: -6px; right: -6px; cursor: ne-resize; }
+        .resize-handle.sw { bottom: -6px; left: -6px; cursor: sw-resize; }
+        .resize-handle.se { bottom: -6px; right: -6px; cursor: se-resize; }
+        .view-tabs { display: flex; justify-content: center; margin-top: 1rem; gap: 10px; }
+        .view-tab {
+            background: #f8f9fa; border: 2px solid #dee2e6; padding: 8px 20px;
+            border-radius: 20px; cursor: pointer; transition: all 0.3s ease; font-weight: 500;
+        }
+        .view-tab.active { background: #004a99; border-color: #004a99; color: white; }
+        .control-buttons { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+        .color-options { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+        .color-option { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; }
+        .color-option.selected { border-color: #004a99; transform: scale(1.1); }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 1050;
+            display: none; align-items: center; justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white; padding: 2rem; border-radius: 10px;
+            width: 90%; max-width: 500px; position: relative;
+            animation: slideDown 0.4s ease;
+        }
+        .close-modal-btn {
+            position: absolute; top: 10px; right: 15px;
+            font-size: 2rem; font-weight: bold;
+            border: none; background: none; cursor: pointer; color: #aaa;
+        }
+        .close-modal-btn:hover { color: #333; }
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
